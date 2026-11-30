@@ -20,7 +20,7 @@ La tienda firma el paquete al publicarlo, así que la versión de la tienda no m
 
 ```powershell
 build.cmd
-powershell -ExecutionPolicy Bypass -File tools\package-msix.ps1 -Version 1.7.4 -IdentityName "<Package/Identity/Name>" -Publisher "CN=<Package/Identity/Publisher>" -OutDir build\msix
+powershell -ExecutionPolicy Bypass -File tools\package-msix.ps1 -Version 1.7.5 -IdentityName "<Package/Identity/Name>" -Publisher "CN=<Package/Identity/Publisher>" -OutDir build\msix
 ```
 
 La versión tiene tres partes; el paquete le agrega `.0`, como pide la tienda.
@@ -30,7 +30,7 @@ La versión tiene tres partes; el paquete le agrega `.0`, como pide la tienda.
 Con el modo de desarrollador activado, la carpeta del paquete se registra sin firmar:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\package-msix.ps1 -Version 1.7.4 -IdentityName Test.WRAM -Publisher "CN=WRAM Test" -LayoutOnly
+powershell -ExecutionPolicy Bypass -File tools\package-msix.ps1 -Version 1.7.5 -IdentityName Test.WRAM -Publisher "CN=WRAM Test" -LayoutOnly
 Add-AppxPackage -Register build\msix\layout\AppxManifest.xml
 # WRAM aparece en Inicio; para quitarlo:
 Get-AppxPackage Test.WRAM | Remove-AppxPackage

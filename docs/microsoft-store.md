@@ -20,7 +20,7 @@ The Store signs the package when it publishes it, so the Store version does not 
 
 ```powershell
 build.cmd
-powershell -ExecutionPolicy Bypass -File tools\package-msix.ps1 -Version 1.7.4 -IdentityName "<Package/Identity/Name>" -Publisher "CN=<Package/Identity/Publisher>" -OutDir build\msix
+powershell -ExecutionPolicy Bypass -File tools\package-msix.ps1 -Version 1.7.5 -IdentityName "<Package/Identity/Name>" -Publisher "CN=<Package/Identity/Publisher>" -OutDir build\msix
 ```
 
 The version has three parts; the package adds `.0`, as the Store requires.
@@ -30,7 +30,7 @@ The version has three parts; the package adds `.0`, as the Store requires.
 With Developer Mode on, the package folder can be registered without signing:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\package-msix.ps1 -Version 1.7.4 -IdentityName Test.WRAM -Publisher "CN=WRAM Test" -LayoutOnly
+powershell -ExecutionPolicy Bypass -File tools\package-msix.ps1 -Version 1.7.5 -IdentityName Test.WRAM -Publisher "CN=WRAM Test" -LayoutOnly
 Add-AppxPackage -Register build\msix\layout\AppxManifest.xml
 # WRAM shows up in Start; to remove it:
 Get-AppxPackage Test.WRAM | Remove-AppxPackage
