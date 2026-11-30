@@ -141,13 +141,13 @@ jobs:
           ./tools/package-manifests.ps1 -Version $version -Sha256 $hash -OutDir build/packages -Repo "${{ github.repository }}"
 
       # Paquete MSIX para Microsoft Store, con la identidad que asigna Partner Center
-      # (variables MSIX_IDENTITY_NAME y MSIX_PUBLISHER del repositorio). Se sube a Partner Center a mano.
+      # (variables MSIX_IDENTITY_NAME, MSIX_PUBLISHER y MSIX_PUBLISHER_DISPLAY_NAME del repositorio). Se sube a Partner Center a mano.
       - name: Paquete para Microsoft Store
         if: vars.MSIX_IDENTITY_NAME != ''
         shell: pwsh
         run: |
           $version = "${{ github.ref_name }}".TrimStart('v')
-          ./tools/package-msix.ps1 -Version $version -IdentityName "${{ vars.MSIX_IDENTITY_NAME }}" -Publisher "${{ vars.MSIX_PUBLISHER }}" -OutDir build/msix
+          ./tools/package-msix.ps1 -Version $version -IdentityName "${{ vars.MSIX_IDENTITY_NAME }}" -Publisher "${{ vars.MSIX_PUBLISHER }}" -PublisherDisplayName "${{ vars.MSIX_PUBLISHER_DISPLAY_NAME }}" -OutDir build/msix
 
       - name: Artefacto del paquete para Microsoft Store
         if: vars.MSIX_IDENTITY_NAME != ''
