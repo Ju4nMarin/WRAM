@@ -40,13 +40,13 @@ Only one WRAM runs at a time: close the portable executable before opening the p
 
 ## CI
 
-The build job builds a package with a test identity on every push, to catch packaging errors. In the release job, when the repository variables `MSIX_IDENTITY_NAME` and `MSIX_PUBLISHER` exist, it builds the package with the Store identity and uploads it as the `WRAM-msix-<tag>` artifact. That `.msix` is the file uploaded to Partner Center.
+The build job builds a package with a test identity on every push, to catch packaging errors. In the release job, when the repository variables `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` and `MSIX_PUBLISHER_DISPLAY_NAME` exist, it builds the package with the Store identity and uploads it as the `WRAM-msix-<tag>` artifact. That `.msix` is the file uploaded to Partner Center.
 
 ## Publishing in Partner Center
 
 1. Create the developer account at [Microsoft Partner Center](https://partner.microsoft.com/dashboard/registration/apps), individual type (no fee).
 2. Reserve the name WRAM in Apps and games > New product > MSIX or PWA app.
-3. In Product management > Product identity, copy `Package/Identity/Name` and `Package/Identity/Publisher` into the repository variables `MSIX_IDENTITY_NAME` and `MSIX_PUBLISHER`.
+3. In Product management > Product identity, copy `Package/Identity/Name`, `Package/Identity/Publisher` and `Package/Properties/PublisherDisplayName` into the repository variables `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` and `MSIX_PUBLISHER_DISPLAY_NAME`.
 4. Publish a version tag, download the `WRAM-msix-<tag>` artifact from the workflow run and upload the `.msix` in Packages.
 5. Fill in Pricing (free), Properties (category Utilities and tools), Age ratings and Store listings.
 6. In Submission options, justify `runFullTrust` with the text below.
@@ -59,6 +59,4 @@ Privacy policy URL: `https://github.com/Ju4nMarin/WRAM/blob/main/docs/privacy.md
 
 ## Pending
 
-- Partner Center account and reservation of the name WRAM.
-- Repository variables `MSIX_IDENTITY_NAME` and `MSIX_PUBLISHER`.
 - First submission and certification.

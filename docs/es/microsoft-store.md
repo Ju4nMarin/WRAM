@@ -40,13 +40,13 @@ Solo corre un WRAM a la vez: hay que cerrar el ejecutable portable antes de abri
 
 ## CI
 
-El job de compilación arma un paquete con identidad de prueba en cada push, para detectar errores de empaquetado. En el job de publicación, cuando existen las variables del repositorio `MSIX_IDENTITY_NAME` y `MSIX_PUBLISHER`, arma el paquete con la identidad de la tienda y lo sube como artefacto `WRAM-msix-<tag>`. Ese `.msix` es el que se sube a Partner Center.
+El job de compilación arma un paquete con identidad de prueba en cada push, para detectar errores de empaquetado. En el job de publicación, cuando existen las variables del repositorio `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` y `MSIX_PUBLISHER_DISPLAY_NAME`, arma el paquete con la identidad de la tienda y lo sube como artefacto `WRAM-msix-<tag>`. Ese `.msix` es el que se sube a Partner Center.
 
 ## Publicación en Partner Center
 
 1. Crear la cuenta de desarrollador en [Microsoft Partner Center](https://partner.microsoft.com/dashboard/registration/apps), de tipo individual (sin costo).
 2. Reservar el nombre WRAM en Aplicaciones y juegos > Nuevo producto > Aplicación MSIX o PWA.
-3. En Administración del producto > Identidad del producto, copiar `Package/Identity/Name` y `Package/Identity/Publisher` en las variables del repositorio `MSIX_IDENTITY_NAME` y `MSIX_PUBLISHER`.
+3. En Administración del producto > Identidad del producto, copiar `Package/Identity/Name`, `Package/Identity/Publisher` y `Package/Properties/PublisherDisplayName` en las variables del repositorio `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` y `MSIX_PUBLISHER_DISPLAY_NAME`.
 4. Publicar una etiqueta de versión, descargar el artefacto `WRAM-msix-<tag>` de la ejecución del workflow y subir el `.msix` en Paquetes.
 5. Completar Precios (gratis), Propiedades (categoría Utilidades y herramientas), Clasificación por edades y Descripciones de Store.
 6. En Opciones de envío, justificar `runFullTrust` con el texto de abajo, en inglés.
@@ -59,6 +59,4 @@ URL de la política de privacidad: `https://github.com/Ju4nMarin/WRAM/blob/main/
 
 ## Pendiente
 
-- Cuenta de Partner Center y reserva del nombre WRAM.
-- Variables del repositorio `MSIX_IDENTITY_NAME` y `MSIX_PUBLISHER`.
 - Primer envío y certificación.
